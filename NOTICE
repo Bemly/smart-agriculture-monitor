@@ -1,0 +1,10 @@
+Smart Agriculture Monitor
+Copyright (c) 2026 Bemly
+
+This repository is licensed under the CERN-OHL-P-2.0 license found in LICENSE.
+
+The frontend includes code derived from the vue-manage-system template:
+https://github.com/lin-xin/vue-manage-system
+That template is distributed under the MIT license.
+
+Third-party dependencies and assets remain subject to their respective licenses.

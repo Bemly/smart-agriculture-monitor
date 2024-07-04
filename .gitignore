@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+*.iml
+.vscode/
+target/
+dist/
+node_modules/
+coverage/
+*.log
+*.pid
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml

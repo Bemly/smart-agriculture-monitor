@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+moe.bemly.agriculture.service.autoconfig.TokenServiceAutoConfiguration,\
+moe.bemly.agriculture.service.autoconfig.JwtServiceAutoConfiguration

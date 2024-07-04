@@ -1,0 +1,82 @@
+server:
+  port: 10002
+spring:
+  application:
+    name: message-center-server
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  rabbitmq:
+    host: "${RABBITMQ_HOST:localhost}"
+    port: 5672
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 1000
+        retry:
+          max-interval: 3000ms
+          max-attempts: 3
+          multiplier: 1
+          initial-interval: 1000ms
+          enabled: true
+    username: "${RABBITMQ_USERNAME:your_username}"
+    password: "${RABBITMQ_PASSWORD:your_password}"
+    template:
+      mandatory: true
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    connection-timeout: 10s
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "${DB_URL:jdbc:mysql://localhost:3306/iot_demo?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=UTF-8&useSSL=false}"
+    username: "${DB_USERNAME:your_username}"
+    password: "${DB_PASSWORD:your_password}"
+    type: com.alibaba.druid.pool.DruidDataSource
+  main:
+    allow-circular-references: true
+  mvc:
+    throw-exception-if-no-handler-found: true
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  redis:
+    host: "${REDIS_HOST:localhost}"
+    password: "${REDIS_PASSWORD:your_password}"
+    port: 6379
+framework:
+  enable:
+    rabbitMQ: true
+    mybatisplus: true
+    redis: true
+jwt:
+  config:
+    sign: "${JWT_SIGN}"
+    expire: 2592000
+mybatis-plus:
+  global-config:
+    db-config:
+      table-prefix: qf_
+      logic-delete-value: -1
+      logic-not-delete-value: 0
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: moe.bemly.agriculture.pojo
+driver:
+  mqtt:
+    url: "${MQTT_URL:tcp://localhost:1883}"
+    auth-type: USERNAME
+    username: "${MQTT_USERNAME:your_username}"
+    password: "${MQTT_PASSWORD:your_password}"
+    client:  ${spring.application.name}
+    defaultSendTopic: default/${spring.application.name}
+    qos: 1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

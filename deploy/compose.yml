@@ -1,0 +1,162 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: iot_demo
+      MYSQL_USER: iot
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-me-root}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-change-me}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:-iot}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-change-me}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  mqtt:
+    image: emqx:5
+    ports:
+      - "1883:1883"
+      - "18083:18083"
+    healthcheck:
+      test: ["CMD", "emqx", "ctl", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    image: flyway/flyway:10-alpine
+    command: ["migrate"]
+    environment:
+      FLYWAY_URL: jdbc:mysql://mysql:3306/iot_demo?useSSL=false&allowPublicKeyRetrieval=true
+      FLYWAY_USER: iot
+      FLYWAY_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql
+      FLYWAY_CONNECT_RETRIES: 30
+    volumes:
+      - ../db/migration:/flyway/sql:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  iot-web:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    command: ["/app/iot-web.jar"]
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/iot_demo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+      DB_USERNAME: iot
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-change-me}
+      JWT_SIGN: ${JWT_SIGN:?JWT_SIGN is required}
+      BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-demo_admin}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-Demo@ChangeMe123!}
+      BOOTSTRAP_ADMIN_ROLE_ID: 1
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "9999:9999"
+
+  message-center:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    command: ["/app/message-center.jar"]
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/iot_demo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+      DB_USERNAME: iot
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-change-me}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-iot}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-change-me}
+      MQTT_URL: tcp://mqtt:1883
+      MQTT_USERNAME: ${MQTT_USERNAME:-iot}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-change-me}
+      JWT_SIGN: ${JWT_SIGN:?JWT_SIGN is required}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mqtt:
+        condition: service_healthy
+    ports:
+      - "10002:10002"
+
+  greenhouse:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    command: ["/app/greenhouse.jar"]
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/iot_demo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+      DB_USERNAME: iot
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-change-me}
+      JWT_SIGN: ${JWT_SIGN:?JWT_SIGN is required}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "10100:10100"
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+    ports:
+      - "8080:80"
+      - "8081:80"
+    depends_on:
+      - iot-web
+
+volumes:
+  mysql-data:

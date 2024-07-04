@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: iot-web-server
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: "${DB_URL:jdbc:mysql://localhost:3306/iot_demo?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=UTF-8&useSSL=false}"
+    username: "${DB_USERNAME:your_username}"
+    password: "${DB_PASSWORD:your_password}"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  redis:
+    host: "${REDIS_HOST:localhost}"
+    port: 6379
+    password: "${REDIS_PASSWORD:your_password}"
+server:
+  port: 9999
+mybatis-plus:
+  type-aliases-package: moe.bemly.agriculture.pojo
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      logic-not-delete-value: 0
+      logic-delete-value: -1
+      table-prefix: qf_
+framework:
+  enable:
+    security: true
+    mybatisplus: true
+    redis: true
+jwt:
+  config:
+    sign: "${JWT_SIGN}"
+    expire: 2592000
+
+slot:
+  order: blackSlot,limitSlot
+
+management:
+  health:
+    rabbit:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
