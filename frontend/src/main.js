@@ -40,7 +40,6 @@ import {
 } from 'element-ui';
 import { attachRequestHandlers, createRouterGuard } from './router/guard';
 import './directives';
-import './assets/css/icon.css';
 
 Vue.prototype.$ELEMENT = { size: 'small' };
 Vue.prototype.$message = Message;

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PageHeader title="菜单管理" subtitle="添加菜单" icon="el-icon-lx-calendar" />
+    <PageHeader title="菜单管理" subtitle="添加菜单" icon="el-icon-menu" />
     <div class="container">
       <el-form ref="form" :model="form" :rules="rules" label-width="100px" class="form-box">
         <el-form-item label="添加类型">

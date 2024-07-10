@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PageHeader title="菜单管理" subtitle="编辑菜单" icon="el-icon-lx-calendar" />
+    <PageHeader title="菜单管理" subtitle="编辑菜单" icon="el-icon-edit" />
     <div class="container" v-loading="loading">
       <el-tree :data="menuTree" node-key="menuId" default-expand-all :expand-on-click-node="false" :props="treeProps">
         <span class="custom-tree-node" slot-scope="{ node, data }">

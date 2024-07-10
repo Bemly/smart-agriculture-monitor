@@ -20,10 +20,14 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements MenuService {
+
+    private static final String ROOT_MENU_ID = "-1";
 
     @Resource
     private IJwtService jwtService;
@@ -204,59 +208,65 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
     }
 
     public List<MenuVo> buildTree(List<MenuVo> menuPerList) {
+        List<MenuVo> menuHandlerList = new ArrayList<>();
 
-        List<MenuVo> menuHandlerList=new ArrayList<>();
-
-        menuPerList.stream().forEach(m->{
-            if(m.getParentId().equals("-1")){
-
-                menuHandlerList.add(findChildMenu(m,menuPerList));
+        for (MenuVo menu : menuPerList) {
+            if (!ROOT_MENU_ID.equals(menu.getMenuId()) && ROOT_MENU_ID.equals(menu.getParentId())) {
+                menuHandlerList.add(findChildMenu(menu, menuPerList, new HashSet<>()));
             }
-        });
+        }
         return menuHandlerList;
     }
 
-    public MenuVo findChildMenu(MenuVo m, List<MenuVo> menuPerList) {
-        menuPerList.stream().forEach(m1->{
+    public MenuVo findChildMenu(MenuVo menu, List<MenuVo> menuPerList) {
+        return findChildMenu(menu, menuPerList, new HashSet<>());
+    }
 
-            if(m.getMenuId().equals(m1.getParentId())){
+    private MenuVo findChildMenu(MenuVo menu, List<MenuVo> menuPerList, Set<String> visited) {
+        menu.setSubs(new ArrayList<>());
+        if (!visited.add(menu.getMenuId())) {
+            return menu;
+        }
 
-                if(m.getSubs()==null){
-                   m.setSubs(new ArrayList<>());
-                }
-
-                m.getSubs().add(findChildMenu(m1,menuPerList));
+        for (MenuVo child : menuPerList) {
+            if (!ROOT_MENU_ID.equals(child.getMenuId())
+                    && !visited.contains(child.getMenuId())
+                    && menu.getMenuId().equals(child.getParentId())) {
+                menu.getSubs().add(findChildMenu(child, menuPerList, visited));
             }
-        });
-        return m;
+        }
+        return menu;
     }
 
     public List<Menu> buildMenuTree(List<Menu> menuPerList) {
+        List<Menu> menuHandlerList = new ArrayList<>();
 
-        List<Menu> menuHandlerList=new ArrayList<>();
-
-        menuPerList.stream().forEach(m->{
-            if(m.getParentId().equals("-1")){
-
-                menuHandlerList.add(findChildMenuShow(m,menuPerList));
+        for (Menu menu : menuPerList) {
+            if (!ROOT_MENU_ID.equals(menu.getPermId()) && ROOT_MENU_ID.equals(menu.getParentId())) {
+                menuHandlerList.add(findChildMenuShow(menu, menuPerList, new HashSet<>()));
             }
-        });
+        }
         return menuHandlerList;
     }
 
-    public Menu findChildMenuShow(Menu m, List<Menu> menuPerList) {
-        menuPerList.stream().forEach(m1->{
+    public Menu findChildMenuShow(Menu menu, List<Menu> menuPerList) {
+        return findChildMenuShow(menu, menuPerList, new HashSet<>());
+    }
 
-            if(m.getPermId().equals(m1.getParentId())){
+    private Menu findChildMenuShow(Menu menu, List<Menu> menuPerList, Set<String> visited) {
+        menu.setSubs(new ArrayList<>());
+        if (!visited.add(menu.getPermId())) {
+            return menu;
+        }
 
-                if(m.getSubs()==null){
-                   m.setSubs(new ArrayList<>());
-                }
-
-                m.getSubs().add(findChildMenuShow(m1,menuPerList));
+        for (Menu child : menuPerList) {
+            if (!ROOT_MENU_ID.equals(child.getPermId())
+                    && !visited.contains(child.getPermId())
+                    && menu.getPermId().equals(child.getParentId())) {
+                menu.getSubs().add(findChildMenuShow(child, menuPerList, visited));
             }
-        });
-        return m;
+        }
+        return menu;
     }
 
 }

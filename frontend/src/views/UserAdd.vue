@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PageHeader title="用户管理" subtitle="添加用户" icon="el-icon-lx-calendar" />
+    <PageHeader title="用户管理" subtitle="添加用户" icon="el-icon-user" />
     <div class="container">
       <el-form ref="form" :model="form" :rules="rules" label-width="100px" class="form-box">
         <div class="form-grid">

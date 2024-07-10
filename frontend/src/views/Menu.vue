@@ -12,10 +12,9 @@
         v-loading="loading"
         :data="menuTree"
         row-key="permId"
-        border
         default-expand-all
         :tree-props="{ children: 'subs' }"
-        style="width: 100%"
+        class="menu-table"
       >
         <el-table-column prop="title" label="标题" width="240" />
         <el-table-column prop="permVal" label="权限值" align="center" />

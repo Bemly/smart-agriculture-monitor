@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PageHeader title="角色管理" subtitle="添加角色" icon="el-icon-lx-calendar" />
+    <PageHeader title="角色管理" subtitle="添加角色" icon="el-icon-s-check" />
     <div class="container">
       <el-form ref="form" :model="form" :rules="rules" label-width="100px" class="form-box">
         <el-form-item label="角色名称" prop="name"><el-input v-model="form.name" style="width: 260px" /></el-form-item>

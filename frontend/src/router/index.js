@@ -56,6 +56,20 @@ const routes = [
         name: 'menuEdit',
         component: () => import('@/views/MenuEdit.vue'),
         meta: { title: '菜单编辑', permission: 'menu:update', hideInTags: true }
+      },
+      {
+        path: 'tenantAudit',
+        alias: 'tenantAuduit',
+        name: 'tenantAudit',
+        component: () => import('@/views/Tenant.vue'),
+        meta: { title: '租户审核', permission: 'tenant:audit' }
+      },
+      {
+        path: 'tenantList',
+        alias: 'tennantList',
+        name: 'tenantList',
+        component: () => import('@/views/Tenant.vue'),
+        meta: { title: '租户列表', permission: 'tenant:select' }
       }
     ]
   },

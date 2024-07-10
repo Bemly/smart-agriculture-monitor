@@ -1,15 +1,14 @@
 package moe.bemly.agriculture.iotservice.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import moe.bemly.agriculture.iotservice.service.TenantService;
 import moe.bemly.agriculture.pojo.Tenant;
 import moe.bemly.agriculture.result.R;
+import moe.bemly.agriculture.vo.TenantVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,9 +39,21 @@ public class TenantController {
                     @ApiImplicitParam(name = "pageSize", value = "每页查询的数据量", required = true, dataType = "int", paramType = "path")
             }
     )
-    public R listByPage(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize) {
-        IPage<Tenant> tenantPage=tenantService.listByPage(currentPage,pageSize);
-        return R.ok().data("total",tenantPage.getTotal()).data("tenantList",tenantPage.getRecords());
+    public R listByPage(@PathVariable("currentPage") Integer currentPage,
+                        @PathVariable("pageSize") Integer pageSize,
+                        @RequestParam(value = "name", required = false) String name,
+                        @RequestParam(value = "companyName", required = false) String companyName,
+                        @RequestParam(value = "auditStatus", required = false) Integer auditStatus) {
+        IPage<TenantVo> tenantPage = tenantService.listByPage(currentPage, pageSize, name, companyName, auditStatus);
+        return R.ok().data("total", tenantPage.getTotal()).data("tenantList", tenantPage.getRecords());
+    }
+
+    @PutMapping("/audit")
+    @Secured("ROLE_admin")
+    @ApiOperation("审核租户")
+    public R audit(@RequestParam("id") String id, @RequestParam("auditStatus") Integer auditStatus) {
+        tenantService.audit(id, auditStatus);
+        return R.ok();
     }
 
 }
