@@ -27,7 +27,7 @@ lint:
 	cd frontend && npm ci && npm run lint
 
 migrate:
-	docker run --rm --network host -v "$(CURDIR)/db/migration:/flyway/sql:ro" flyway/flyway:10-alpine -url=jdbc:mysql://127.0.0.1:3306/iot_demo -user=root -password=change-me-root migrate
+	docker run --rm --network host -v "$(CURDIR)/db/migration:/flyway/sql:ro" flyway/flyway:10-alpine -url=jdbc:mysql://127.0.0.1:3306/iot_demo?useSSL=false\&allowPublicKeyRetrieval=true -user=root -password=change-me-root migrate
 
 up: runtime
 	docker compose -f deploy/compose.yml --env-file deploy/.env.example up --build -d
