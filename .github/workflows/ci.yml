@@ -39,7 +39,7 @@ jobs:
           docker run --rm --network host
           -v "$PWD/db/migration:/flyway/sql:ro"
           flyway/flyway:10-alpine
-          -url=jdbc:mysql://127.0.0.1:3306/iot_demo?useSSL=false&allowPublicKeyRetrieval=true
+          -url="jdbc:mysql://127.0.0.1:3306/iot_demo?useSSL=false&allowPublicKeyRetrieval=true"
           -user=root -password=root migrate
 
   frontend:
