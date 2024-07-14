@@ -16,6 +16,12 @@ const routes = [
         meta: { title: '系统首页' }
       },
       {
+        path: 'digitalTwin',
+        name: 'digitalTwin',
+        component: () => import('@/views/DigitalTwin.vue'),
+        meta: { title: '数字孪生', permission: 'twin:select' }
+      },
+      {
         path: 'userManager',
         name: 'userManager',
         component: () => import('@/views/User.vue'),

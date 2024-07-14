@@ -18,6 +18,7 @@ import moe.bemly.agriculture.pojo.Product;
 import moe.bemly.agriculture.utils.StringUtils;
 import moe.bemly.agriculture.vo.CmdParamVo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
@@ -50,8 +51,9 @@ public class DeviceServiceImpl extends ServiceImpl<DeviceMapper, Device> impleme
         QueryWrapper<Device> deviceQueryWrapper = new QueryWrapper<>();
         deviceQueryWrapper.eq("device_key", cmdParamVo.getDeviceKey());
         Device device = deviceMapper.selectOne(deviceQueryWrapper);
-        String tenantId = String.valueOf(SecurityContextHolder.getContext().getAuthentication().getPrincipal());
-        if (device == null || !StringUtils.equals(tenantId, device.getTenantId())) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String tenantId = String.valueOf(authentication.getPrincipal());
+        if (device == null || (!isInternalUser(authentication) && !StringUtils.equals(tenantId, device.getTenantId()))) {
             throw new BusinessException(ResponseCode.UNAUTHORIZATION_EXCEPTION.getCode(),
                     ResponseCode.UNAUTHORIZATION_EXCEPTION.getMessage());
         }
@@ -77,5 +79,12 @@ public class DeviceServiceImpl extends ServiceImpl<DeviceMapper, Device> impleme
 
         String key = RedisConstance.getDeviceSendCommandPrefix() + cmdParamVo.getDeviceKey();
         redisManager.addString(key, JSON.toJSONString(deviceCmd), 30L, TimeUnit.DAYS);
+    }
+
+    private boolean isInternalUser(Authentication authentication) {
+        return authentication.getAuthorities().stream().anyMatch(authority -> {
+            String value = authority.getAuthority();
+            return "ROLE_admin".equals(value) || "ROLE_operator".equals(value);
+        });
     }
 }

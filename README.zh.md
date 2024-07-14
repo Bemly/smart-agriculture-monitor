@@ -2,9 +2,13 @@
 
 前后端分离的智慧农业监控项目，前端基于 Vue 2，后端基于 Java 8 / Spring Boot，并使用 MySQL、Redis、RabbitMQ、MQTT、Flyway 和 Docker Compose。
 
+数字孪生采用 Three.js 程序化温室场景，并读取现有设备链路中的实时遥测数据，不依赖私有 ThingJS 云端场景或内置第三方凭据。
+
 ## 已实现功能
 
 - 响应式监控首页与登录认证流程
+- Three.js 数字孪生温室与可交互传感器标记
+- 设备开关控制及遥测回传驱动的顶棚开闭动画
 - 用户、角色、菜单和权限管理
 - 租户注册、审核、通过/驳回和租户列表
 - JWT 认证与服务端角色、接口权限校验
@@ -38,7 +42,7 @@ smart-agriculture-monitor/
 
 | 层级 | 技术 |
 | --- | --- |
-| 前端 | Vue 2.7、Vue Router 3、Vuex 3、Element UI 2、Axios、Vue CLI 5、Webpack 5 |
+| 前端 | Vue 2.7、Vue Router 3、Vuex 3、Element UI 2、Three.js、Axios、Vue CLI 5、Webpack 5 |
 | 后端 | Java 8、Spring Boot 2.7、Spring Security、MyBatis-Plus 3.5 |
 | 数据与消息 | MySQL 8、Redis 7、RabbitMQ 3、EMQX 5 |
 | 交付 | Flyway 10、Docker Compose、Nginx、GitHub Actions |
@@ -125,7 +129,7 @@ make test
 
 检查内容包括：
 
-- 后端服务单元测试，覆盖菜单树防环和租户审核规则
+- 后端服务单元测试，覆盖菜单树防环、租户审核规则和数字孪生授权
 - 前端 lint、格式检查、单元测试和生产构建
 - 菜单契约测试，确保每个已发布数据库菜单都有真实前端路由
 - GitHub Actions 中的 MySQL 迁移验证
@@ -140,3 +144,5 @@ make test
 ## 许可证
 
 项目采用 CERN-OHL-P-2.0。前端模板来源和第三方许可证信息见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+
+协作与交付规范见 [AGENTS.md](AGENTS.md)。

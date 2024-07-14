@@ -4,3 +4,4 @@ export * as userApi from './user';
 export * as roleApi from './role';
 export * as menuApi from './menu';
 export * as tenantApi from './tenant';
+export * as twinApi from './twin';

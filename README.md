@@ -2,9 +2,13 @@
 
 A full-stack smart agriculture monitoring platform with a Vue 2 frontend, Java 8 / Spring Boot services, MySQL, Redis, RabbitMQ, MQTT, Flyway, and Docker Compose.
 
+The digital twin uses a procedural Three.js greenhouse scene and reads live telemetry from the existing device pipeline. It does not depend on private ThingJS cloud scenes or embedded third-party credentials.
+
 ## Implemented features
 
 - Responsive monitoring dashboard and authentication flow
+- Three.js digital twin with interactive greenhouse and sensor markers
+- Authorized device on/off commands with telemetry-driven roof animations
 - User, role, menu, and permission management
 - Tenant registration, review, approval/rejection, and tenant directory
 - JWT authentication with server-side role and permission checks
@@ -38,7 +42,7 @@ smart-agriculture-monitor/
 
 | Layer | Technologies |
 | --- | --- |
-| Frontend | Vue 2.7, Vue Router 3, Vuex 3, Element UI 2, Axios, Vue CLI 5, Webpack 5 |
+| Frontend | Vue 2.7, Vue Router 3, Vuex 3, Element UI 2, Three.js, Axios, Vue CLI 5, Webpack 5 |
 | Backend | Java 8, Spring Boot 2.7, Spring Security, MyBatis-Plus 3.5 |
 | Data and messaging | MySQL 8, Redis 7, RabbitMQ 3, EMQX 5 |
 | Delivery | Flyway 10, Docker Compose, Nginx, GitHub Actions |
@@ -125,7 +129,7 @@ make test
 
 The checks include:
 
-- Backend service unit tests, including menu-tree cycle protection and tenant audit rules
+- Backend service unit tests, including menu-tree cycle protection, tenant audit rules, and digital-twin authorization
 - Frontend linting, formatting checks, unit tests, and production builds
 - A menu contract test that verifies every published database menu resolves to a real frontend route
 - MySQL migration validation in GitHub Actions
@@ -140,3 +144,5 @@ The checks include:
 ## License
 
 The repository is distributed under CERN-OHL-P-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the frontend template attribution and third-party license information.
+
+Contribution and delivery rules are documented in [AGENTS.md](AGENTS.md).
