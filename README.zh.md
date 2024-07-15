@@ -1,5 +1,7 @@
 # 智慧农业监控平台
 
+[English](README.md) | [简体中文](README.zh.md)
+
 前后端分离的智慧农业监控项目，前端基于 Vue 2，后端基于 Java 8 / Spring Boot，并使用 MySQL、Redis、RabbitMQ、MQTT、Flyway 和 Docker Compose。
 
 数字孪生采用 Three.js 程序化温室场景，并读取现有设备链路中的实时遥测数据，不依赖私有 ThingJS 云端场景或内置第三方凭据。
@@ -18,6 +20,16 @@
 - Docker Compose 本地部署与 GitHub Actions 检查
 
 产品、设备、物理模型、行政区域和行业管理尚未形成完整功能，对应导航已通过数据库迁移隐藏，待接口和页面补齐后再发布。
+
+## 运行截图
+
+| 模块 | 展示内容 | 截图 |
+| --- | --- | --- |
+| 系统首页 | 监控概览、账号状态和按权限展示的快捷入口 | <img src="docs/images/dashboard.webp" width="360" alt="系统首页" /> |
+| 数字孪生 | Three.js 交互温室、传感器选择和顶棚控制 | <img src="docs/images/digital-twin.webp" width="360" alt="数字孪生" /> |
+| 租户审核 | 待审核租户、审核状态以及通过/驳回操作 | <img src="docs/images/tenant-audit.webp" width="360" alt="租户审核" /> |
+| 菜单管理 | 已发布导航、路由索引和权限值 | <img src="docs/images/menu-management.webp" width="360" alt="菜单管理" /> |
+| 用户管理 | 账号列表、搜索、状态以及编辑/删除操作 | <img src="docs/images/user-management.webp" width="360" alt="用户管理" /> |
 
 ## 项目结构
 

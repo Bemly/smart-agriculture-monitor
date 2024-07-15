@@ -1,5 +1,7 @@
 # Smart Agriculture Monitor
 
+[English](README.md) | [简体中文](README.zh.md)
+
 A full-stack smart agriculture monitoring platform with a Vue 2 frontend, Java 8 / Spring Boot services, MySQL, Redis, RabbitMQ, MQTT, Flyway, and Docker Compose.
 
 The digital twin uses a procedural Three.js greenhouse scene and reads live telemetry from the existing device pipeline. It does not depend on private ThingJS cloud scenes or embedded third-party credentials.
@@ -18,6 +20,16 @@ The digital twin uses a procedural Three.js greenhouse scene and reads live tele
 - Containerized local deployment and GitHub Actions checks
 
 Product, device, model, region, and industry administration are not yet exposed as completed modules. Their navigation entries are disabled by the database migration until the corresponding APIs and pages are available.
+
+## Runtime screenshots
+
+| Module | What it shows | Screenshot |
+| --- | --- | --- |
+| Dashboard | Monitoring overview, account status, and permission-aware shortcuts | <img src="docs/images/dashboard.webp" width="360" alt="Dashboard" /> |
+| Digital twin | Interactive Three.js greenhouse, sensor selection, and roof control | <img src="docs/images/digital-twin.webp" width="360" alt="Digital twin" /> |
+| Tenant audit | Pending tenants, audit status, and approve/reject actions | <img src="docs/images/tenant-audit.webp" width="360" alt="Tenant audit" /> |
+| Menu management | Published navigation, route indexes, and permission values | <img src="docs/images/menu-management.webp" width="360" alt="Menu management" /> |
+| User management | Account list, search, status, and edit/delete actions | <img src="docs/images/user-management.webp" width="360" alt="User management" /> |
 
 ## Architecture
 
