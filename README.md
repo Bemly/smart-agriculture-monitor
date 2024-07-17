@@ -23,13 +23,13 @@ Product, device, model, region, and industry administration are not yet exposed 
 
 ## Runtime screenshots
 
-| Module | What it shows | Screenshot |
-| --- | --- | --- |
-| Dashboard | Monitoring overview, account status, and permission-aware shortcuts | <img src="docs/images/dashboard.webp" width="360" alt="Dashboard" /> |
-| Digital twin | Interactive Three.js greenhouse, sensor selection, and roof control | <img src="docs/images/digital-twin.webp" width="360" alt="Digital twin" /> |
-| Tenant audit | Pending tenants, audit status, and approve/reject actions | <img src="docs/images/tenant-audit.webp" width="360" alt="Tenant audit" /> |
-| Menu management | Published navigation, route indexes, and permission values | <img src="docs/images/menu-management.webp" width="360" alt="Menu management" /> |
-| User management | Account list, search, status, and edit/delete actions | <img src="docs/images/user-management.webp" width="360" alt="User management" /> |
+| Module | Runtime screenshot |
+| --- | --- |
+| **Dashboard** — monitoring overview, account status, and permission-aware shortcuts | <img src="docs/images/dashboard.webp" width="560" alt="Dashboard" /> |
+| **Digital twin** — interactive Three.js greenhouse, sensor selection, and roof control | <img src="docs/images/digital-twin.webp" width="560" alt="Digital twin" /> |
+| **Tenant audit** — pending tenants, audit status, and approve/reject actions | <img src="docs/images/tenant-audit.webp" width="560" alt="Tenant audit" /> |
+| **Menu management** — published navigation, route indexes, and permission values | <img src="docs/images/menu-management.webp" width="560" alt="Menu management" /> |
+| **User management** — account list, search, status, and edit/delete actions | <img src="docs/images/user-management.webp" width="560" alt="User management" /> |
 
 ## Architecture
 
