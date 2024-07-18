@@ -11,6 +11,7 @@ The digital twin uses a procedural Three.js greenhouse scene and reads live tele
 - Responsive monitoring dashboard and authentication flow
 - Three.js digital twin with interactive greenhouse and sensor markers
 - Authorized device on/off commands with telemetry-driven roof animations
+- Sanitized NodeMCU / ESP8266 Lua firmware examples with MQTT and JSON protocol documentation
 - User, role, menu, and permission management
 - Tenant registration, review, approval/rejection, and tenant directory
 - JWT authentication with server-side role and permission checks
@@ -46,6 +47,7 @@ smart-agriculture-monitor/
 │       └── greenhouse-system/    Greenhouse service
 ├── db/migration/                 Flyway schema, constraints, demo data, and menu alignment
 ├── deploy/                       Docker Compose, Nginx, and environment example
+├── firmware/nodemcu/             Sanitized NodeMCU Lua sources and MQTT protocol
 ├── frontend/                     Vue 2 application and unit tests
 └── .github/workflows/            Backend, database, and frontend CI
 ```
@@ -157,4 +159,4 @@ The checks include:
 
 The repository is distributed under CERN-OHL-P-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the frontend template attribution and third-party license information.
 
-Contribution and delivery rules are documented in [AGENTS.md](AGENTS.md).
+Contribution and delivery rules are documented in [AGENTS.md](AGENTS.md). NodeMCU setup and MQTT payloads are documented in [firmware/nodemcu/README.md](firmware/nodemcu/README.md) and [firmware/nodemcu/MQTT_PROTOCOL.md](firmware/nodemcu/MQTT_PROTOCOL.md).

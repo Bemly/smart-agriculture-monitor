@@ -11,6 +11,7 @@
 - 响应式监控首页与登录认证流程
 - Three.js 数字孪生温室与可交互传感器标记
 - 设备开关控制及遥测回传驱动的顶棚开闭动画
+- 脱敏后的 NodeMCU / ESP8266 Lua 固件示例及 MQTT、JSON 协议文档
 - 用户、角色、菜单和权限管理
 - 租户注册、审核、通过/驳回和租户列表
 - JWT 认证与服务端角色、接口权限校验
@@ -46,6 +47,7 @@ smart-agriculture-monitor/
 │       └── greenhouse-system/    温室服务
 ├── db/migration/                 Flyway 表结构、约束、演示数据和菜单修正
 ├── deploy/                       Docker Compose、Nginx 和环境变量示例
+├── firmware/nodemcu/             脱敏 NodeMCU Lua 源码与 MQTT 协议
 ├── frontend/                     Vue 2 应用与单元测试
 └── .github/workflows/            后端、数据库和前端 CI
 ```
@@ -157,4 +159,4 @@ make test
 
 项目采用 CERN-OHL-P-2.0。前端模板来源和第三方许可证信息见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
 
-协作与交付规范见 [AGENTS.md](AGENTS.md)。
+协作与交付规范见 [AGENTS.md](AGENTS.md)。NodeMCU 刷写说明和 MQTT 报文见 [firmware/nodemcu/README.md](firmware/nodemcu/README.md) 与 [firmware/nodemcu/MQTT_PROTOCOL.md](firmware/nodemcu/MQTT_PROTOCOL.md)。
