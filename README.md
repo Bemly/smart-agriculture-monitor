@@ -1,56 +1,57 @@
 # Smart Agriculture Monitor
 
-[English](README.md) | [简体中文](README.zh.md)
+[简体中文](README.zh.md)
 
 A full-stack smart agriculture monitoring platform with a Vue 2 frontend, Java 8 / Spring Boot services, MySQL, Redis, RabbitMQ, MQTT, Flyway, and Docker Compose.
 
 The digital twin uses a procedural Three.js greenhouse scene and reads live telemetry from the existing device pipeline. It does not depend on private ThingJS cloud scenes or embedded third-party credentials.
 
-## Implemented features
+> Product, device, model, region, and industry administration are not yet exposed as completed modules. Their navigation entries stay hidden until the corresponding APIs and pages are available.
 
-- Responsive monitoring dashboard and authentication flow
-- Three.js digital twin with interactive greenhouse and sensor markers
-- Authorized device on/off commands with telemetry-driven roof animations
-- Sanitized NodeMCU / ESP8266 Lua firmware examples with MQTT and JSON protocol documentation
-- User, role, menu, and permission management
+## Highlights
+
+- Responsive monitoring dashboard with permission-aware navigation
+- Interactive Three.js greenhouse with selectable sensor nodes
+- Authorized device on/off commands and telemetry-driven roof animation
 - Tenant registration, review, approval/rejection, and tenant directory
-- JWT authentication with server-side role and permission checks
-- Redis-backed rate limiting and atomic menu/permission operations
-- RabbitMQ message delivery and MQTT device connectivity
-- Versioned MySQL schema and synthetic demo data
-- Containerized local deployment and GitHub Actions checks
+- User, role, menu, and permission management
+- Sanitized NodeMCU / ESP8266 Lua firmware examples
+- MQTT topic and JSON protocol documentation
+- JWT authentication, Redis rate limiting, RabbitMQ, and EMQX connectivity
+- Versioned MySQL migrations with synthetic demo data
+- Docker Compose deployment and GitHub Actions checks
 
-Product, device, model, region, and industry administration are not yet exposed as completed modules. Their navigation entries are disabled by the database migration until the corresponding APIs and pages are available.
+## Screenshots
 
-## Runtime screenshots
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/dashboard.webp" alt="Dashboard"><br><sub><b>Dashboard</b> — monitoring overview and account workspace</sub></td>
+    <td width="50%"><img src="docs/images/digital-twin.webp" alt="Digital twin"><br><sub><b>Digital twin</b> — interactive greenhouse and roof control</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/tenant-audit.webp" alt="Tenant audit"><br><sub><b>Tenant audit</b> — pending tenants and review actions</sub></td>
+    <td width="50%"><img src="docs/images/menu-management.webp" alt="Menu management"><br><sub><b>Menu management</b> — navigation and permission values</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/user-management.webp" alt="User management"><br><sub><b>User management</b> — account search, status, and edit/delete actions</sub></td>
+  </tr>
+</table>
 
-| Module | Runtime screenshot |
-| --- | --- |
-| **Dashboard** — monitoring overview, account status, and permission-aware shortcuts | <img src="docs/images/dashboard.webp" width="560" alt="Dashboard" /> |
-| **Digital twin** — interactive Three.js greenhouse, sensor selection, and roof control | <img src="docs/images/digital-twin.webp" width="560" alt="Digital twin" /> |
-| **Tenant audit** — pending tenants, audit status, and approve/reject actions | <img src="docs/images/tenant-audit.webp" width="560" alt="Tenant audit" /> |
-| **Menu management** — published navigation, route indexes, and permission values | <img src="docs/images/menu-management.webp" width="560" alt="Menu management" /> |
-| **User management** — account list, search, status, and edit/delete actions | <img src="docs/images/user-management.webp" width="560" alt="User management" /> |
+## Project layout
 
-## Architecture
-
-```text
-smart-agriculture-monitor/
-├── backend/
-│   ├── iot-commons-parent/
-│   │   ├── iot-commons/          Shared entities, DTOs, constants, and utilities
-│   │   ├── service-base/         Redis, messaging, persistence, and exception support
-│   │   └── spring-security/      JWT filters and Spring Security configuration
-│   └── iot-service-parent/
-│       ├── iot-web-server/       Authentication, ACL, tenant, and web APIs
-│       ├── message-center-server/ RabbitMQ and MQTT message processing
-│       └── greenhouse-system/    Greenhouse service
-├── db/migration/                 Flyway schema, constraints, demo data, and menu alignment
-├── deploy/                       Docker Compose, Nginx, and environment example
-├── firmware/nodemcu/             Sanitized NodeMCU Lua sources and MQTT protocol
-├── frontend/                     Vue 2 application and unit tests
-└── .github/workflows/            Backend, database, and frontend CI
-```
+| Path | Description |
+|---|---|
+| `backend/iot-commons-parent/iot-commons` | Shared entities, DTOs, constants, and utilities |
+| `backend/iot-commons-parent/service-base` | Redis, messaging, persistence, and exception support |
+| `backend/iot-commons-parent/spring-security` | JWT filters and Spring Security configuration |
+| `backend/iot-service-parent/iot-web-server` | Authentication, ACL, tenant, digital-twin, and web APIs |
+| `backend/iot-service-parent/message-center-server` | RabbitMQ and MQTT message processing |
+| `backend/iot-service-parent/greenhouse-system` | Greenhouse service |
+| `db/migration` | Flyway schema, constraints, demo data, and menu alignment |
+| `deploy` | Docker Compose, Nginx, and environment example |
+| `firmware/nodemcu` | Sanitized NodeMCU Lua sources and MQTT protocol |
+| `frontend` | Vue 2 application and unit tests |
+| `.github/workflows` | Backend, database, and frontend CI |
 
 ## Technology stack
 
@@ -65,23 +66,21 @@ smart-agriculture-monitor/
 
 Requirements: Docker Engine and Docker Compose.
 
-The bundled environment is intended for local evaluation:
-
 ```bash
 make up
 ```
 
 This packages the backend, builds the frontend, applies Flyway migrations, and starts all services.
 
-Open:
+| Service | Address |
+|---|---|
+| Frontend | http://localhost:8081 |
+| Alternate frontend port | http://localhost:8080 |
+| Backend health | http://localhost:9999/actuator/health |
+| RabbitMQ management | http://localhost:15672 |
+| EMQX dashboard | http://localhost:18083 |
 
-- Frontend: http://localhost:8081
-- Alternate frontend port: http://localhost:8080
-- Backend health: http://localhost:9999/actuator/health
-- RabbitMQ management: http://localhost:15672
-- EMQX dashboard: http://localhost:18083
-
-The initial administrator credentials are stored in `deploy/.env.example`. Change every password and `JWT_SIGN` before exposing the stack beyond a local machine.
+The bundled environment is intended for local evaluation. Initial administrator credentials are stored in `deploy/.env.example`. Change every password and `JWT_SIGN` before exposing the stack beyond a local machine.
 
 For a custom environment:
 
@@ -141,22 +140,27 @@ The migration sequence creates the schema, constraints, synthetic demo records, 
 make test
 ```
 
-The checks include:
+- Backend unit tests cover menu-tree cycle protection, tenant audit rules, digital-twin authorization, and device control.
+- Frontend checks include lint, formatting, unit tests, and production builds.
+- A menu contract test verifies every published database menu resolves to a real frontend route.
+- GitHub Actions validates MySQL migrations, backend tests, and frontend delivery.
 
-- Backend service unit tests, including menu-tree cycle protection, tenant audit rules, and digital-twin authorization
-- Frontend linting, formatting checks, unit tests, and production builds
-- A menu contract test that verifies every published database menu resolves to a real frontend route
-- MySQL migration validation in GitHub Actions
+## NodeMCU firmware
+
+See [firmware/nodemcu/README.md](firmware/nodemcu/README.md) for flashing instructions and [firmware/nodemcu/MQTT_PROTOCOL.md](firmware/nodemcu/MQTT_PROTOCOL.md) for topics and JSON payloads.
+
+The firmware directory contains sanitized Lua examples only. Firmware binaries, PDFs, EXE tools, JDK packages, and EMQX installation archives are not included.
 
 ## Security notes
 
 - Frontend permissions control navigation and interactions only; backend endpoints remain responsible for authorization.
 - Tenant list responses exclude password hashes and access credentials.
 - Tenant approval and rejection are administrator-only and cannot be repeated after review.
+- Device commands are restricted to internal operations roles or the owning tenant.
 - Do not commit real credentials, tokens, personal data, or production configuration.
 
 ## License
 
 The repository is distributed under CERN-OHL-P-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the frontend template attribution and third-party license information.
 
-Contribution and delivery rules are documented in [AGENTS.md](AGENTS.md). NodeMCU setup and MQTT payloads are documented in [firmware/nodemcu/README.md](firmware/nodemcu/README.md) and [firmware/nodemcu/MQTT_PROTOCOL.md](firmware/nodemcu/MQTT_PROTOCOL.md).
+Contribution and delivery rules are documented in [AGENTS.md](AGENTS.md).

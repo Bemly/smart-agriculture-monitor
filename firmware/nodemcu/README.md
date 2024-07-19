@@ -42,7 +42,7 @@ firmware/nodemcu/
 
 - `src/greenhouse/local_mqtt.lua`：本地 MQTT、传感器 JSON 上报、水泵/灯光/风扇控制。
 - `src/greenhouse/aliyun_mqtt.lua`：阿里云 MQTT 属性上报、LED 和水泵控制。
-- `src/examples/mqtt_led.lua`：课堂版 MQTT LED 控制与串口数据转发。
+- `src/examples/mqtt_led.lua`：基础 MQTT LED 控制与串口数据转发。
 - `src/examples/aliyun_led.lua`：阿里云属性上报示例。
 - `src/examples/tcp.lua`、`tcp_uart.lua`、`wifi_udp.lua`：TCP/UDP 与软串口练习。
 
